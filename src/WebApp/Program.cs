@@ -1,11 +1,13 @@
 ﻿using eShop.WebApp.Components;
 using eShop.ServiceDefaults;
+using Radzen;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddRadzenComponents();
 
 builder.AddApplicationServices();
 

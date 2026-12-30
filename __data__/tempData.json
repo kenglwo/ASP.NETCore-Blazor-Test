@@ -59,6 +59,231 @@
           ]
         }
       }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:14:34 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n@using Radzen\n@using Radzen.Blazor\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n\n    <div class=\"test-card\">\n        <h2>Counter</h2>\n        <p>Current value: @count</p>\n\n        <button @onclick=\"Increment\">Count Up</button>\n        <button @onclick=\"Reset\">Reset</button>\n    </div>\n\n    <div class=\"test-card\">\n        <h2>Input text</h2>\n        <input @bind=\"name\"\n            @bind:event=\"oninput\"\n            placeholder=\"Enter your name\" />\n\n        <p>Hello, @name!</p>\n    </div>\n</div>\n\n@code {\n    private int count = 0;\n    private string name = \"\";\n\n    private void Increment()\n    {\n        count++;\n    }\n\n    private void Reset()\n    {\n        count = 0;\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:15:16 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Program.cs",
+              "content": "﻿using eShop.WebApp.Components;\r\nusing eShop.ServiceDefaults;\r\nusing Radzen;\r\n\r\nvar builder = WebApplication.CreateBuilder(args);\r\n\r\nbuilder.AddServiceDefaults();\r\n\r\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\r\n\r\nbuilder.AddApplicationServices();\r\n\r\nvar app = builder.Build();\r\n\r\napp.MapDefaultEndpoints();\r\n\r\n// Configure the HTTP request pipeline.\r\nif (!app.Environment.IsDevelopment())\r\n{\r\n    app.UseExceptionHandler(\"/Error\");\r\n    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.\r\n    app.UseHsts();\r\n}\r\n\r\napp.UseAntiforgery();\r\n\r\napp.UseHttpsRedirection();\r\n\r\napp.UseStaticFiles();\r\n\r\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\r\n\r\napp.MapForwarder(\"/product-images/{id}\", \"https+http://catalog-api\", \"/api/catalog/items/{id}/pic\");\r\n\r\napp.Run();\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:15:17 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Program.cs",
+              "content": "﻿using eShop.WebApp.Components;\r\nusing eShop.ServiceDefaults;\r\nusing Radzen;\r\n\r\nvar builder = WebApplication.CreateBuilder(args);\r\n\r\nbuilder.AddServiceDefaults();\r\n\r\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\r\n\r\nbuilder.AddApplicationServices();\r\n\r\nvar app = builder.Build();\r\n\r\napp.MapDefaultEndpoints();\r\n\r\n// Configure the HTTP request pipeline.\r\nif (!app.Environment.IsDevelopment())\r\n{\r\n    app.UseExceptionHandler(\"/Error\");\r\n    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.\r\n    app.UseHsts();\r\n}\r\n\r\napp.UseAntiforgery();\r\n\r\napp.UseHttpsRedirection();\r\n\r\napp.UseStaticFiles();\r\n\r\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\r\n\r\napp.MapForwarder(\"/product-images/{id}\", \"https+http://catalog-api\", \"/api/catalog/items/{id}/pic\");\r\n\r\napp.Run();\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:15:21 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n@using Radzen\n@using Radzen.Blazor\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n\n    <div class=\"test-card\">\n        <h2>Counter</h2>\n        <p>Current value: @count</p>\n\n        <button @onclick=\"Increment\">Count Up</button>\n        <button @onclick=\"Reset\">Reset</button>\n    </div>\n\n    <div class=\"test-card\">\n        <h2>Input text</h2>\n        <input @bind=\"name\"\n            @bind:event=\"oninput\"\n            placeholder=\"Enter your name\" />\n\n        <p>Hello, @name!</p>\n    </div>\n</div>\n\n@code {\n    private int count = 0;\n    private string name = \"\";\n\n    private void Increment()\n    {\n        count++;\n    }\n\n    private void Reset()\n    {\n        count = 0;\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:16:21 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Program.cs",
+              "content": "﻿using eShop.WebApp.Components;\r\nusing eShop.ServiceDefaults;\r\nusing Radzen;\r\n\r\nvar builder = WebApplication.CreateBuilder(args);\r\n\r\nbuilder.AddServiceDefaults();\r\n\r\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\r\nbuilder.Services.AddRadzenComponents();\r\n\r\nbuilder.AddApplicationServices();\r\n\r\nvar app = builder.Build();\r\n\r\napp.MapDefaultEndpoints();\r\n\r\n// Configure the HTTP request pipeline.\r\nif (!app.Environment.IsDevelopment())\r\n{\r\n    app.UseExceptionHandler(\"/Error\");\r\n    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.\r\n    app.UseHsts();\r\n}\r\n\r\napp.UseAntiforgery();\r\n\r\napp.UseHttpsRedirection();\r\n\r\napp.UseStaticFiles();\r\n\r\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\r\n\r\napp.MapForwarder(\"/product-images/{id}\", \"https+http://catalog-api\", \"/api/catalog/items/{id}/pic\");\r\n\r\napp.Run();\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:16:21 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Program.cs",
+              "content": "﻿using eShop.WebApp.Components;\r\nusing eShop.ServiceDefaults;\r\nusing Radzen;\r\n\r\nvar builder = WebApplication.CreateBuilder(args);\r\n\r\nbuilder.AddServiceDefaults();\r\n\r\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\r\nbuilder.Services.AddRadzenComponents();\r\n\r\nbuilder.AddApplicationServices();\r\n\r\nvar app = builder.Build();\r\n\r\napp.MapDefaultEndpoints();\r\n\r\n// Configure the HTTP request pipeline.\r\nif (!app.Environment.IsDevelopment())\r\n{\r\n    app.UseExceptionHandler(\"/Error\");\r\n    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.\r\n    app.UseHsts();\r\n}\r\n\r\napp.UseAntiforgery();\r\n\r\napp.UseHttpsRedirection();\r\n\r\napp.UseStaticFiles();\r\n\r\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\r\n\r\napp.MapForwarder(\"/product-images/{id}\", \"https+http://catalog-api\", \"/api/catalog/items/{id}/pic\");\r\n\r\napp.Run();\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:16:22 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Program.cs",
+              "content": "﻿using eShop.WebApp.Components;\r\nusing eShop.ServiceDefaults;\r\nusing Radzen;\r\n\r\nvar builder = WebApplication.CreateBuilder(args);\r\n\r\nbuilder.AddServiceDefaults();\r\n\r\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\r\nbuilder.Services.AddRadzenComponents();\r\n\r\nbuilder.AddApplicationServices();\r\n\r\nvar app = builder.Build();\r\n\r\napp.MapDefaultEndpoints();\r\n\r\n// Configure the HTTP request pipeline.\r\nif (!app.Environment.IsDevelopment())\r\n{\r\n    app.UseExceptionHandler(\"/Error\");\r\n    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.\r\n    app.UseHsts();\r\n}\r\n\r\napp.UseAntiforgery();\r\n\r\napp.UseHttpsRedirection();\r\n\r\napp.UseStaticFiles();\r\n\r\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\r\n\r\napp.MapForwarder(\"/product-images/{id}\", \"https+http://catalog-api\", \"/api/catalog/items/{id}/pic\");\r\n\r\napp.Run();\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:17:08 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "App.razor",
+              "content": "﻿<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <base href=\"/\" />\r\n    <link rel=\"stylesheet\" href=\"css/normalize.css\" />\r\n    <link rel=\"stylesheet\" href=\"css/app.css\" />\r\n    <link rel=\"stylesheet\" href=\"WebApp.styles.css\" />\r\n    <link rel=\"shortcut icon\" href=\"images/favicon.png\" />\r\n    <RadzenTheme Theme=\"standard-dark\" />\r\n    <HeadOutlet />\r\n</head>\r\n\r\n<body>\r\n    <Routes />\r\n    <script src=\"_framework/blazor.web.js\"></script>\r\n    <script src=\"js/chat-dock.js\"></script>\r\n    <script src=\"js/chat-eyes.js\"></script>\r\n    <script src=\"js/chat-fab.js\"></script>\r\n    <script src=\"js/image-zoom.js\"></script>\r\n    <script src=\"js/card-tilt.js\"></script>\r\n    <script src=\"js/page-transitions.js\"></script>\r\n    <script src=\"js/cart-quantity.js\"></script>\r\n    <script src=\"js/catalog-sort.js\"></script>\r\n</body>\r\n\r\n</html>\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:17:33 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "App.razor",
+              "content": "﻿<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <base href=\"/\" />\r\n    <link rel=\"stylesheet\" href=\"css/normalize.css\" />\r\n    <link rel=\"stylesheet\" href=\"css/app.css\" />\r\n    <link rel=\"stylesheet\" href=\"WebApp.styles.css\" />\r\n    <link rel=\"shortcut icon\" href=\"images/favicon.png\" />\r\n    <RadzenTheme Theme=\"standard-dark\" />\r\n    <HeadOutlet />\r\n</head>\r\n\r\n<body>\r\n    <Routes />\r\n    <script src=\"_framework/blazor.web.js\"></script>\r\n    <script src=\"js/chat-dock.js\"></script>\r\n    <script src=\"js/chat-eyes.js\"></script>\r\n    <script src=\"js/chat-fab.js\"></script>\r\n    <script src=\"js/image-zoom.js\"></script>\r\n    <script src=\"js/card-tilt.js\"></script>\r\n    <script src=\"js/page-transitions.js\"></script>\r\n    <script src=\"js/cart-quantity.js\"></script>\r\n    <script src=\"js/catalog-sort.js\"></script>\r\n</body>\r\n\r\n</html>\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:17:45 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "App.razor",
+              "content": "﻿<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <base href=\"/\" />\r\n    <link rel=\"stylesheet\" href=\"css/normalize.css\" />\r\n    <link rel=\"stylesheet\" href=\"css/app.css\" />\r\n    <link rel=\"stylesheet\" href=\"WebApp.styles.css\" />\r\n    <link rel=\"shortcut icon\" href=\"images/favicon.png\" />\r\n    <RadzenTheme Theme=\"standard-dark\" />\r\n    <HeadOutlet />\r\n</head>\r\n\r\n<body>\r\n    <Routes />\r\n    <script src=\"_framework/blazor.web.js\"></script>\r\n    <script src=\"js/chat-dock.js\"></script>\r\n    <script src=\"js/chat-eyes.js\"></script>\r\n    <script src=\"js/chat-fab.js\"></script>\r\n    <script src=\"js/image-zoom.js\"></script>\r\n    <script src=\"js/card-tilt.js\"></script>\r\n    <script src=\"js/page-transitions.js\"></script>\r\n    <script src=\"js/cart-quantity.js\"></script>\r\n    <script src=\"js/catalog-sort.js\"></script>\r\n    <script src=\"_content/Radzen.Blazor/Radzen.Blazor.min.js?v=@(typeof(Radzen.Colors).Assembly.GetName().Version)\"></script>\r\n</body>\r\n\r\n</html>\r\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:18:51 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n@using Radzen\n@using Radzen.Blazor\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n    \n    <h1>Radzen DataGrid Playground</h1>\n\n<RadzenDataGrid Data=\"@records\"\n                TItem=\"ResearchRecord\"\n                AllowFiltering=\"true\"\n                AllowSorting=\"true\"\n                AllowPaging=\"true\"\n                AllowGrouping=\"true\"\n                AllowColumnResize=\"true\"\n                AllowColumnReorder=\"true\"\n                AllowColumnPicking=\"true\"\n                ShowPagingSummary=\"true\"\n                PageSize=\"10\"\n                Style=\"width: 100%;\">\n\n    <Columns>\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Id\"\n                              Title=\"ID\"\n                              Width=\"100px\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Title\"\n                              Title=\"Research Title\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Author\"\n                              Title=\"Author\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Category\"\n                              Title=\"Category\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Year\"\n                              Title=\"Year\"\n                              Width=\"120px\" />\n\n    </Columns>\n\n</RadzenDataGrid>\n\n</div>\n\n@code {\n\n    private List<ResearchRecord> records = new();\n\n    protected override void OnInitialized()\n    {\n        string[] categories =\n        {\n            \"Neuroscience\",\n            \"Brain Health\",\n            \"Informatics\",\n            \"Genetics\",\n            \"Psychology\"\n        };\n\n        records = Enumerable.Range(1, 1000)\n            .Select(i => new ResearchRecord\n            {\n                Id = i,\n                Title = $\"Research Paper {i}\",\n                Author = $\"Author {i % 30 + 1}\",\n                Category = categories[i % categories.Length],\n                Year = 2000 + i % 27\n            })\n            .ToList();\n    }\n\n    public class ResearchRecord\n    {\n        public int Id { get; set; }\n        public string Title { get; set; } = \"\";\n        public string Author { get; set; } = \"\";\n        public string Category { get; set; } = \"\";\n        public int Year { get; set; }\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:19:04 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n@using Radzen\n@using Radzen.Blazor\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n    \n    <h1>Radzen DataGrid Playground</h1>\n\n    <RadzenDataGrid Data=\"@records\"\n                    TItem=\"ResearchRecord\"\n                    AllowFiltering=\"true\"\n                    AllowSorting=\"true\"\n                    AllowPaging=\"true\"\n                    AllowGrouping=\"true\"\n                    AllowColumnResize=\"true\"\n                    AllowColumnReorder=\"true\"\n                    AllowColumnPicking=\"true\"\n                    ShowPagingSummary=\"true\"\n                    PageSize=\"10\"\n                    Style=\"width: 100%;\">\n\n    <Columns>\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Id\"\n                              Title=\"ID\"\n                              Width=\"100px\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Title\"\n                              Title=\"Research Title\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Author\"\n                              Title=\"Author\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Category\"\n                              Title=\"Category\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Year\"\n                              Title=\"Year\"\n                              Width=\"120px\" />\n\n    </Columns>\n\n</RadzenDataGrid>\n\n</div>\n\n@code {\n\n    private List<ResearchRecord> records = new();\n\n    protected override void OnInitialized()\n    {\n        string[] categories =\n        {\n            \"Neuroscience\",\n            \"Brain Health\",\n            \"Informatics\",\n            \"Genetics\",\n            \"Psychology\"\n        };\n\n        records = Enumerable.Range(1, 1000)\n            .Select(i => new ResearchRecord\n            {\n                Id = i,\n                Title = $\"Research Paper {i}\",\n                Author = $\"Author {i % 30 + 1}\",\n                Category = categories[i % categories.Length],\n                Year = 2000 + i % 27\n            })\n            .ToList();\n    }\n\n    public class ResearchRecord\n    {\n        public int Id { get; set; }\n        public string Title { get; set; } = \"\";\n        public string Author { get; set; } = \"\";\n        public string Category { get; set; } = \"\";\n        public int Year { get; set; }\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:19:08 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n@using Radzen\n@using Radzen.Blazor\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n    \n    <h1>Radzen DataGrid Playground</h1>\n\n    <RadzenDataGrid Data=\"@records\"\n                    TItem=\"ResearchRecord\"\n                    AllowFiltering=\"true\"\n                    AllowSorting=\"true\"\n                    AllowPaging=\"true\"\n                    AllowGrouping=\"true\"\n                    AllowColumnResize=\"true\"\n                    AllowColumnReorder=\"true\"\n                    AllowColumnPicking=\"true\"\n                    ShowPagingSummary=\"true\"\n                    PageSize=\"10\"\n                    Style=\"width: 100%;\">\n\n    <Columns>\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Id\"\n                              Title=\"ID\"\n                              Width=\"100px\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Title\"\n                              Title=\"Research Title\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Author\"\n                              Title=\"Author\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Category\"\n                              Title=\"Category\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Year\"\n                              Title=\"Year\"\n                              Width=\"120px\" />\n\n    </Columns>\n\n</RadzenDataGrid>\n\n</div>\n\n@code {\n\n    private List<ResearchRecord> records = new();\n\n    protected override void OnInitialized()\n    {\n        string[] categories =\n        {\n            \"Neuroscience\",\n            \"Brain Health\",\n            \"Informatics\",\n            \"Genetics\",\n            \"Psychology\"\n        };\n\n        records = Enumerable.Range(1, 1000)\n            .Select(i => new ResearchRecord\n            {\n                Id = i,\n                Title = $\"Research Paper {i}\",\n                Author = $\"Author {i % 30 + 1}\",\n                Category = categories[i % categories.Length],\n                Year = 2000 + i % 27\n            })\n            .ToList();\n    }\n\n    public class ResearchRecord\n    {\n        public int Id { get; set; }\n        public string Title { get; set; } = \"\";\n        public string Author { get; set; } = \"\";\n        public string Category { get; set; } = \"\";\n        public int Year { get; set; }\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:19:34 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n@using Radzen\n@using Radzen.Blazor\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n    \n    <h1>Radzen DataGrid Playground</h1>\n\n    <RadzenDataGrid Data=\"@records\"\n                    TItem=\"ResearchRecord\"\n                    AllowFiltering=\"true\"\n                    AllowSorting=\"true\"\n                    AllowPaging=\"true\"\n                    AllowGrouping=\"true\"\n                    AllowColumnResize=\"true\"\n                    AllowColumnReorder=\"true\"\n                    AllowColumnPicking=\"true\"\n                    ShowPagingSummary=\"true\"\n                    PageSize=\"10\"\n                    Style=\"width: 100%;\">\n\n    <Columns>\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Id\"\n                              Title=\"ID\"\n                              Width=\"100px\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Title\"\n                              Title=\"Research Title\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Author\"\n                              Title=\"Author\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Category\"\n                              Title=\"Category\" />\n\n        <RadzenDataGridColumn TItem=\"ResearchRecord\"\n                              Property=\"Year\"\n                              Title=\"Year\"\n                              Width=\"120px\" />\n\n    </Columns>\n\n</RadzenDataGrid>\n\n</div>\n\n@code {\n\n    private List<ResearchRecord> records = new();\n\n    protected override void OnInitialized()\n    {\n        string[] categories =\n        {\n            \"Neuroscience\",\n            \"Brain Health\",\n            \"Informatics\",\n            \"Genetics\",\n            \"Psychology\"\n        };\n\n        records = Enumerable.Range(1, 1000)\n            .Select(i => new ResearchRecord\n            {\n                Id = i,\n                Title = $\"Research Paper {i}\",\n                Author = $\"Author {i % 30 + 1}\",\n                Category = categories[i % categories.Length],\n                Year = 2000 + i % 27\n            })\n            .ToList();\n    }\n\n    public class ResearchRecord\n    {\n        public int Id { get; set; }\n        public string Title { get; set; } = \"\";\n        public string Author { get; set; } = \"\";\n        public string Category { get; set; } = \"\";\n        public int Year { get; set; }\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 3:24:40 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "App.razor",
+              "content": "﻿@using Radzen.Blazor\r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <base href=\"/\" />\r\n    <link rel=\"stylesheet\" href=\"css/normalize.css\" />\r\n    <link rel=\"stylesheet\" href=\"css/app.css\" />\r\n    <link rel=\"stylesheet\" href=\"WebApp.styles.css\" />\r\n    <link rel=\"shortcut icon\" href=\"images/favicon.png\" />\r\n    <RadzenTheme Theme=\"standard\" />\r\n    <HeadOutlet />\r\n</head>\r\n\r\n<body>\r\n    <Routes />\r\n    <script src=\"_framework/blazor.web.js\"></script>\r\n    <script src=\"js/chat-dock.js\"></script>\r\n    <script src=\"js/chat-eyes.js\"></script>\r\n    <script src=\"js/chat-fab.js\"></script>\r\n    <script src=\"js/image-zoom.js\"></script>\r\n    <script src=\"js/card-tilt.js\"></script>\r\n    <script src=\"js/page-transitions.js\"></script>\r\n    <script src=\"js/cart-quantity.js\"></script>\r\n    <script src=\"js/catalog-sort.js\"></script>\r\n    <script src=\"_content/Radzen.Blazor/Radzen.Blazor.min.js?v=@(typeof(Radzen.Colors).Assembly.GetName().Version)\"></script>\r\n</body>\r\n\r\n</html>\r\n"
+            }
+          ]
+        }
+      }
     }
   ]
 }

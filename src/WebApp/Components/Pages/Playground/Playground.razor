@@ -1,42 +1,89 @@
-@page "/playground"
+@page "/datagrid_radzen"
 @rendermode InteractiveServer
+@using Radzen
+@using Radzen.Blazor
 
-<PageTitle>UI Playground</PageTitle>
+<PageTitle>Radzen DataGrid</PageTitle>
 
 <div class="playground">
-    <h1>UI Playground</h1>
-    
-    <p>Blazor working page</p>
+    <h1>Radzen DataGrid</h1>
+    <p>Explore 1,000 sample research papers. Sort, filter, or group the results by column.</p>
 
-    <div class="test-card">
-        <h2>Counter</h2>
-        <p>Current value: @count</p>
+    <RadzenDataGrid Data="@records"
+                    TItem="ResearchRecord"
+                    AllowFiltering="true"
+                    AllowSorting="true"
+                    AllowPaging="true"
+                    AllowGrouping="true"
+                    AllowColumnResize="true"
+                    AllowColumnReorder="true"
+                    AllowColumnPicking="true"
+                    ShowPagingSummary="true"
+                    PageSize="10"
+                    Style="width: 100%;">
 
-        <button @onclick="Increment">Count Up</button>
-        <button @onclick="Reset">Reset</button>
-    </div>
+    <Columns>
+        <RadzenDataGridColumn TItem="ResearchRecord"
+                              Property="Id"
+                              Title="ID"
+                              Width="100px" />
 
-    <div class="test-card">
-        <h2>Input text</h2>
-        <input @bind="name"
-            @bind:event="oninput"
-            placeholder="Enter your name" />
+        <RadzenDataGridColumn TItem="ResearchRecord"
+                              Property="Title"
+                              Title="Research Title" />
 
-        <p>Hello, @name!</p>
-    </div>
+        <RadzenDataGridColumn TItem="ResearchRecord"
+                              Property="Author"
+                              Title="Author" />
+
+        <RadzenDataGridColumn TItem="ResearchRecord"
+                              Property="Category"
+                              Title="Category" />
+
+        <RadzenDataGridColumn TItem="ResearchRecord"
+                              Property="Year"
+                              Title="Year"
+                              Width="120px" />
+
+    </Columns>
+
+</RadzenDataGrid>
+
 </div>
 
 @code {
-    private int count = 0;
-    private string name = "";
 
-    private void Increment()
+    private List<ResearchRecord> records = new();
+
+    protected override void OnInitialized()
     {
-        count++;
+        string[] categories =
+        {
+            "Neuroscience",
+            "Brain Health",
+            "Informatics",
+            "Genetics",
+            "Psychology"
+        };
+
+        records = Enumerable.Range(1, 1000)
+            .Select(i => new ResearchRecord
+            {
+                Id = i,
+                Title = $"Research Paper {i}",
+                Author = $"Author {i % 30 + 1}",
+                Category = categories[i % categories.Length],
+                Year = 2000 + i % 27
+            })
+            .ToList();
     }
 
-    private void Reset()
+    public class ResearchRecord
     {
-        count = 0;
+        public int Id { get; set; }
+        public string Title { get; set; } = "";
+        public string Author { get; set; } = "";
+        public string Category { get; set; } = "";
+        public int Year { get; set; }
     }
 }
