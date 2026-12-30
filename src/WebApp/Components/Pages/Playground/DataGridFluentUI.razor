@@ -1,0 +1,97 @@
+@page "/datagrid_fluentui"
+@rendermode InteractiveServer
+@using Microsoft.FluentUI.AspNetCore.Components
+@inject IThemeService ThemeService
+
+<PageTitle>Fluent UI DataGrid</PageTitle>
+
+<div class="playground" @ref="playground">
+    <nav aria-label="Compare grids">
+        <a href="/datagrid_radzen" data-enhance-nav="false">View Radzen DataGrid</a>
+        <a href="/datagrid_mudblazor" data-enhance-nav="false">View MudBlazor DataGrid</a>
+    </nav>
+    <h1>Fluent UI DataGrid</h1>
+    <p>Explore 1,000 sample research papers. Select a column heading to sort or drag its edge to resize.</p>
+
+    <div class="filters">
+        <label>Search papers
+            <input type="search" placeholder="Title, author, ID or year"
+                   @bind="search" @bind:event="oninput" @bind:after="ApplyFilters" />
+        </label>
+        <label>Category
+            <select @bind="category" @bind:after="ApplyFilters">
+                <option value="">All categories</option>
+                @foreach (var name in categories)
+                {
+                    <option value="@name">@name</option>
+                }
+            </select>
+        </label>
+        <button type="button" @onclick="ResetFilters">Clear filters</button>
+    </div>
+
+    <p role="status">@results.Length @(results.Length == 1 ? "paper" : "papers") found</p>
+    @if (results.Length > 0)
+    {
+        <div class="grid-scroll">
+            <FluentDataGrid Items="@results.AsQueryable()" Pagination="@pagination"
+                            ResizableColumns="true" GridTemplateColumns="1fr 3fr 2fr 2fr 1fr">
+                <PropertyColumn Property="r => r.Id" Title="ID" Sortable="true" />
+                <PropertyColumn Property="r => r.Title" Title="Research Title" Sortable="true" />
+                <PropertyColumn Property="r => r.Author" Title="Author" Sortable="true" />
+                <PropertyColumn Property="r => r.Category" Title="Category" Sortable="true" />
+                <PropertyColumn Property="r => r.Year" Title="Year" Sortable="true" />
+            </FluentDataGrid>
+        </div>
+        <FluentPaginator State="@pagination" />
+    }
+    else
+    {
+        <p>Try a different search or clear the filters.</p>
+    }
+</div>
+
+<FluentProviders />
+
+@code {
+    private ElementReference playground;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await ThemeService.SetThemeToElementAsync(playground,
+                new ThemeSettings("#0F6CBD", 0, 0, ThemeMode.Light, true));
+        }
+    }
+
+    private readonly ResearchRecord[] records = ResearchRecord.CreateSample();
+    private readonly PaginationState pagination = new() { ItemsPerPage = 10 };
+    private ResearchRecord[] results = [];
+    private string[] categories = [];
+    private string search = "";
+    private string category = "";
+
+    protected override void OnInitialized()
+    {
+        categories = records.Select(r => r.Category).Distinct().Order().ToArray();
+        results = records;
+    }
+
+    private async Task ApplyFilters()
+    {
+        var term = search.Trim();
+        results = records.Where(r =>
+            (category.Length == 0 || r.Category == category) &&
+            (r.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+             r.Author.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+             r.Id.ToString() == term || r.Year.ToString() == term)).ToArray();
+        await pagination.SetCurrentPageIndexAsync(0);
+    }
+
+    private Task ResetFilters()
+    {
+        search = category = "";
+        return ApplyFilters();
+    }
+}

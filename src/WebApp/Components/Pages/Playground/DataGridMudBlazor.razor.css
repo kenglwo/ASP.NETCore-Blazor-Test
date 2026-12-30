@@ -1,4 +1,7 @@
 .playground {
+    color-scheme: light;
+    background: #fff;
+    color: #242424;
     max-width: 900px;
     margin: 40px auto;
     padding: 24px;

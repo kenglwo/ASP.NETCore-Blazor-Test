@@ -1,5 +1,6 @@
 using eShop.WebApp.Components;
 using eShop.ServiceDefaults;
+using Microsoft.FluentUI.AspNetCore.Components;
 using MudBlazor.Services;
 using Radzen;
 
@@ -10,6 +11,7 @@ builder.AddServiceDefaults();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddRadzenComponents();
 builder.Services.AddMudServices();
+builder.Services.AddFluentUIComponents();
 
 builder.AddApplicationServices();
 

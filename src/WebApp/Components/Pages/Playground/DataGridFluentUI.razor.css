@@ -1,0 +1,38 @@
+.playground {
+    color-scheme: light;
+    background: #fff;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 24px;
+    font-family: "Segoe UI", sans-serif;
+    color: #242424;
+}
+
+nav, .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: end;
+}
+
+nav a { color: #0f6cbd; }
+.filters { margin-top: 24px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+label:first-child { flex: 1 1 250px; min-width: 0; }
+
+input, select, button {
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #8a8886;
+    background: white;
+    color: #242424;
+    border-radius: 4px;
+    font: 400 15px "Segoe UI", sans-serif;
+}
+
+button { color: #0f6cbd; cursor: pointer; font-weight: 600; }
+button:hover { background: #ebf3fc; }
+[role="status"] { font-size: 14px; color: #525252; }
+.grid-scroll { overflow-x: auto; }
+.grid-scroll ::deep [role="grid"] { min-width: 720px; }

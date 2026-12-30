@@ -2,8 +2,10 @@
 
 @{
     var path = new Uri(Navigation.Uri).AbsolutePath.TrimEnd('/');
+    var isFluentUI = path.Equals("/datagrid_fluentui", StringComparison.OrdinalIgnoreCase);
     var isRadzen = path.Equals("/datagrid_radzen", StringComparison.OrdinalIgnoreCase);
     var isMudBlazor = path.Equals("/datagrid_mudblazor", StringComparison.OrdinalIgnoreCase);
+    var isGridPage = isRadzen || isMudBlazor || isFluentUI;
 }
 
 <!DOCTYPE html>
@@ -25,10 +27,14 @@
     {
         <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
     }
+    else if (isFluentUI)
+    {
+        <link rel="stylesheet" href="_content/Microsoft.FluentUI.AspNetCore.Components/Microsoft.FluentUI.AspNetCore.Components.bundle.scp.css" />
+    }
     <HeadOutlet />
 </head>
 
-<body data-enhance-nav="@(isRadzen || isMudBlazor ? "false" : null)">
+<body data-theme="@(isGridPage ? "light" : null)" data-enhance-nav="@(isGridPage ? "false" : null)">
     <Routes />
     @if (isRadzen)
     {
