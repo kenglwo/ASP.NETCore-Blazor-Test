@@ -1,3 +1,6 @@
 {
-    "dotnet.defaultSolution": "eShop.Web.slnf"
+    "dotnet.defaultSolution": "eShop.Web.slnf",
+    "csharp-dev-tools.solutionViewer.selectedWorkspaceSolutions": [
+        "eShop.slnx"
+    ]
 }

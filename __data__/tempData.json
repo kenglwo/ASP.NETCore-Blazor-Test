@@ -1,0 +1,64 @@
+{
+  "data": [
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 12:21:49 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "NuGet.config",
+              "content": "﻿<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<configuration>\r\n  <packageSources>\r\n    <!--To inherit the global NuGet package sources remove the <clear/> line below -->\r\n    <clear />\r\n    <add key=\"nuget\" value=\"https://api.nuget.org/v3/index.json\" />\r\n  </packageSources>\r\n  <packageSourceMapping>\r\n    <!-- key value for <packageSource> should match key values from <packageSources> element -->\r\n    <clear />\r\n    <packageSource key=\"nuget\">\r\n      <package pattern=\"*\" />\r\n    </packageSource>\r\n  </packageSourceMapping>\r\n</configuration>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 1:06:59 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground  \""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 1:11:43 PM",
+          "sources": [
+            {
+              "fileExtension": "",
+              "filename": "Playground.razor",
+              "content": "@page \"/playground\"\n@rendermode InteractiveServer\n\n<PageTitle>UI Playground</PageTitle>\n\n<div class=\"playground\">\n    <h1>UI Playground</h1>\n    \n    <p>Blazor working page</p>\n\n    <div class=\"test-card\">\n        <h2>Counter</h2>\n        <p>Current value: @count</p>\n\n        <button @onclick=\"Increment\">Count Up</button>\n        <button @onclick=\"Reset\">Reset</button>\n    </div>\n\n    <div class=\"test-card\">\n        <h2>Input text</h2>\n        <input @bind=\"name\"\n            @bind:event=\"oninput\"\n            placeholder=\"Enter your name\" />\n\n        <p>Hello, @name!</p>\n    </div>\n</div>\n\n@code {\n    private int count = 0;\n    private string name = \"\";\n\n    private void Increment()\n    {\n        count++;\n    }\n\n    private void Reset()\n    {\n        count = 0;\n    }\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataType": "javascript",
+      "bodyData": {
+        "document": {
+          "savedAt": "12/30/2026, 1:11:54 PM",
+          "sources": [
+            {
+              "fileExtension": "css",
+              "filename": "Playground.razor.css",
+              "content": ".playground {\n    max-width: 900px;\n    margin: 40px auto;\n    padding: 24px;\n}\n\n.test-card {\n    background: white;\n    border: 1px solid #ddd;\n    border-radius: 12px;\n    padding: 24px;\n    margin-bottom: 20px;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);\n}\n\nbutton {\n    background: #2563eb;\n    color: white;\n    border: none;\n    border-radius: 8px;\n    padding: 10px 20px;\n    cursor: pointer;\n}\n\nbutton:hover {\n    background: #1d4ed8;\n}\n\ninput {\n    padding: 10px;\n    border: 1px solid #ccc;\n    border-radius: 6px;\n}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
