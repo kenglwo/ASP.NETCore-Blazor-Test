@@ -1,5 +1,6 @@
-﻿using eShop.WebApp.Components;
+using eShop.WebApp.Components;
 using eShop.ServiceDefaults;
+using MudBlazor.Services;
 using Radzen;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,7 @@ builder.AddServiceDefaults();
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddRadzenComponents();
+builder.Services.AddMudServices();
 
 builder.AddApplicationServices();
 

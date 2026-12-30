@@ -1,0 +1,34 @@
+@page "/datagrid_mudblazor"
+@rendermode InteractiveServer
+@using MudBlazor
+
+<PageTitle>MudBlazor DataGrid</PageTitle>
+
+<MudThemeProvider />
+<MudPopoverProvider />
+
+<div class="playground">
+    <a href="/datagrid_radzen" data-enhance-nav="false">View Radzen DataGrid</a>
+    <h1>MudBlazor DataGrid</h1>
+    <p>Explore 1,000 sample research papers. Sort, filter, or group the results by column.</p>
+
+    <MudDataGrid T="ResearchRecord" Items="@records" RowsPerPage="10"
+                 Filterable="true" Groupable="true" Hideable="true"
+                 DragDropColumnReordering="true" ColumnResizeMode="ResizeMode.Column"
+                 SortMode="SortMode.Multiple" Hover="true">
+        <Columns>
+            <PropertyColumn Property="r => r.Id" Title="ID" />
+            <PropertyColumn Property="r => r.Title" Title="Research Title" />
+            <PropertyColumn Property="r => r.Author" Title="Author" />
+            <PropertyColumn Property="r => r.Category" Title="Category" />
+            <PropertyColumn Property="r => r.Year" Title="Year" />
+        </Columns>
+        <PagerContent>
+            <MudDataGridPager T="ResearchRecord" />
+        </PagerContent>
+    </MudDataGrid>
+</div>
+
+@code {
+    private readonly ResearchRecord[] records = ResearchRecord.CreateSample();
+}

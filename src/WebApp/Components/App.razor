@@ -1,4 +1,10 @@
-﻿@using Radzen.Blazor
+@inject NavigationManager Navigation
+
+@{
+    var path = new Uri(Navigation.Uri).AbsolutePath.TrimEnd('/');
+    var isRadzen = path.Equals("/datagrid_radzen", StringComparison.OrdinalIgnoreCase);
+    var isMudBlazor = path.Equals("/datagrid_mudblazor", StringComparison.OrdinalIgnoreCase);
+}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -11,12 +17,27 @@
     <link rel="stylesheet" href="css/app.css" />
     <link rel="stylesheet" href="WebApp.styles.css" />
     <link rel="shortcut icon" href="images/favicon.png" />
-    <RadzenTheme Theme="standard" />
+    @if (isRadzen)
+    {
+        <Radzen.Blazor.RadzenTheme Theme="standard" />
+    }
+    else if (isMudBlazor)
+    {
+        <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
+    }
     <HeadOutlet />
 </head>
 
-<body>
+<body data-enhance-nav="@(isRadzen || isMudBlazor ? "false" : null)">
     <Routes />
+    @if (isRadzen)
+    {
+        <script src="_content/Radzen.Blazor/Radzen.Blazor.min.js?v=@(typeof(Radzen.Colors).Assembly.GetName().Version)"></script>
+    }
+    else if (isMudBlazor)
+    {
+        <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+    }
     <script src="_framework/blazor.web.js"></script>
     <script src="js/chat-dock.js"></script>
     <script src="js/chat-eyes.js"></script>
@@ -26,7 +47,6 @@
     <script src="js/page-transitions.js"></script>
     <script src="js/cart-quantity.js"></script>
     <script src="js/catalog-sort.js"></script>
-    <script src="_content/Radzen.Blazor/Radzen.Blazor.min.js?v=@(typeof(Radzen.Colors).Assembly.GetName().Version)"></script>
 </body>
 
 </html>
